@@ -1,0 +1,15 @@
+# 统一换行符，避免 Windows/Linux 来回提交产生整文件 diff
+* text=auto eol=lf
+
+# 图片等二进制保持原样
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.jar binary
+
+# Windows 脚本保留 CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
