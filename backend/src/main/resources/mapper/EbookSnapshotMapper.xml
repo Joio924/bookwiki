@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gec.bookwiki.mapper.EbookSnapshotMapper">
+
+    <!--
+        生成今日电子书快照（教案3.2.2 方案二：ID连续）
+        1. 为所有电子书生成一条今天的记录（当天已存在则不插入）
+        2. 更新总阅读数、总点赞数（从业务表 ebook 汇总）
+        3. 更新今日阅读数、今日点赞数（今天总量 - 昨天总量，IFNULL避免昨天没有数据）
+        注意：一条 update 里有多个 SQL，数据源url需要加 allowMultiQueries=true
+    -->
+    <update id="genSnapshot">
+        insert into ebook_snapshot(ebook_id, `date`, view_count, vote_count, view_increase, vote_increase)
+        select t1.id, curdate(), 0, 0, 0, 0
+        from ebook t1
+        where not exists(select 1
+                         from ebook_snapshot t2
+                         where t1.id = t2.ebook_id
+                           and t2.`date` = curdate());
+
+        update ebook_snapshot t1, ebook t2
+        set t1.view_count = ifnull(t2.view_count, 0),
+            t1.vote_count = ifnull(t2.vote_count, 0)
+        where t1.`date` = curdate()
+          and t1.ebook_id = t2.id;
+
+        update ebook_snapshot t1 left join (select ebook_id, view_count, vote_count
+            from ebook_snapshot
+            where `date` = date_sub(curdate(), interval 1 day)) t2
+        on t1.ebook_id = t2.ebook_id
+            set t1.view_increase = (t1.view_count - ifnull(t2.view_count, 0)),
+                t1.vote_increase = (t1.vote_count - ifnull(t2.vote_count, 0))
+        where t1.`date` = curdate();
+    </update>
+
+    <!--
+        首页统计数值：取昨天、今天两天的快照，按日期分组汇总
+        （前端用 [0]=昨天、[1]=今天 计算今日预计阅读数及增长率）
+    -->
+    <select id="getStatistic" resultType="com.gec.bookwiki.resp.StatisticResp">
+        select
+            t1.`date` as `date`,
+            sum(t1.view_count) as viewCount,
+            sum(t1.vote_count) as voteCount,
+            sum(t1.view_increase) as viewIncrease,
+            sum(t1.vote_increase) as voteIncrease
+        from
+            ebook_snapshot t1
+        where
+            t1.`date` >= date_sub(curdate(), interval 1 day)
+        group by
+            t1.`date`
+        order by
+            t1.`date` asc;
+    </select>
+
+    <!--
+        30天趋势图：取最近30天（不含今天）每天的阅读增量、点赞增量
+    -->
+    <select id="get30Statistic" resultType="com.gec.bookwiki.resp.StatisticResp">
+        select
+            t1.`date` as `date`,
+            sum(t1.view_increase) as viewIncrease,
+            sum(t1.vote_increase) as voteIncrease
+        from
+            ebook_snapshot t1
+        where
+            t1.`date` between date_sub(curdate(), interval 30 day) and date_sub(curdate(), interval 1 day)
+        group by
+            t1.`date`
+        order by
+            t1.`date` asc;
+    </select>
+</mapper>
