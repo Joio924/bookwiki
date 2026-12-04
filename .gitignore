@@ -1,0 +1,32 @@
+# 构建产物与依赖
+node_modules/
+dist/
+target/
+*.class
+*.jar
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# 日志与临时文件
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# 本地环境变量（不同机器连不同库时放这里，不进仓库）
+.env.local
+.env.*.local
+
+# 截图与脚本产物（放在仓库外的 shots 目录）
+shots/
