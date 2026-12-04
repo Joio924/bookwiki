@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="description" content="海洋生物知识库：分类整理海洋生物图鉴，支持文档阅读、点赞通知与阅读数据趋势。">
+    <meta name="theme-color" content="#f7fcfd">
+    <link rel="icon" type="image/svg+xml" href="<%= BASE_URL %>favicon.svg">
+    <link rel="alternate icon" href="<%= BASE_URL %>favicon.ico">
+    <link rel="apple-touch-icon" href="<%= BASE_URL %>favicon.ico">
+    <title>海洋生物知识库 · Ocean Knowledge Base</title>
+    <script src="<%= BASE_URL %>js/md5.js"></script>
+    <script src="<%= BASE_URL %>js/session-storage.js"></script>
+    <style>
+      html, body { margin: 0; background: #f7fcfd; }
+      #app { min-height: 100vh; }
+      .boot {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background:
+          radial-gradient(900px 420px at 50% -10%, rgba(14, 165, 233, 0.35), transparent 70%),
+          #04121f;
+        color: #cee8f9;
+        font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .boot-mark {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        color: #7dd3fc;
+        border: 1px solid rgba(125, 211, 252, 0.28);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .boot-title {
+        font-size: 14px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(206, 232, 249, 0.72);
+      }
+      .boot-bar {
+        width: 168px;
+        height: 3px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      .boot-bar::after {
+        content: "";
+        display: block;
+        width: 46px;
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #0ea5e9, #2dd4bf);
+        animation: boot-slide 1.15s ease-in-out infinite;
+      }
+      .boot-tip { font-size: 12px; color: rgba(178, 213, 236, 0.5); }
+      @keyframes boot-slide {
+        0% { transform: translateX(-120%); }
+        100% { transform: translateX(320%); }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <strong>本站需要开启 JavaScript 才能正常使用，请在浏览器设置中允许 JavaScript 后重试。</strong>
+    </noscript>
+    <div id="app">
+      <div class="boot">
+        <div class="boot-mark">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <path d="M2 20c3.2 0 3.2-3 6.4-3s3.2 3 6.4 3 3.2-3 6.4-3 3.2 3 6.4 3"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 4c3.5 3.2 5.6 6 5.6 9.2A5.6 5.6 0 0 1 16 18.8a5.6 5.6 0 0 1-5.6-5.6C10.4 10 12.5 7.2 16 4Z"
+                  stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="boot-title">Ocean Knowledge Base</div>
+        <div class="boot-bar"></div>
+        <div class="boot-tip">正在加载海洋生物知识库…</div>
+      </div>
+    </div>
+    <!-- built files will be auto injected -->
+  </body>
+</html>
